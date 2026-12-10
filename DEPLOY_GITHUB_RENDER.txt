@@ -1,0 +1,44 @@
+TESTPILOT — GITHUB + RENDER DEPLOYMENT
+
+IMPORTANT
+GitHub stores your source code. It does not run this Flask + Playwright backend.
+Use Render as the web host and connect it to your GitHub repository.
+
+1) CREATE A GITHUB REPOSITORY
+- Sign in to https://github.com
+- Click New repository
+- Name it: testpilot-auto-qa
+- Choose Public (or Private if your account/Render connection supports it)
+- Create repository.
+
+2) UPLOAD PROJECT FILES
+- Extract this ZIP.
+- Open the TestPilot_STQA_Project folder.
+- In the GitHub repository, click Add file > Upload files.
+- Upload the CONTENTS of TestPilot_STQA_Project (app.py, templates, static, requirements.txt, render.yaml, Procfile, .gitignore, README, etc.).
+- Do not upload .venv or __pycache__.
+- Click Commit changes.
+
+3) DEPLOY ON RENDER
+- Open https://render.com and sign up / log in.
+- Connect your GitHub account.
+- Click New + > Blueprint (or create a Web Service and select the repository).
+- Select the testpilot-auto-qa repository.
+- If using Blueprint, Render reads render.yaml automatically. Review and Apply.
+- If creating Web Service manually, set:
+    Runtime: Python
+    Build Command: pip install -r requirements.txt && playwright install --with-deps chromium
+    Start Command: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+- Wait for build and deploy to finish.
+- Open the *.onrender.com URL Render gives you.
+
+4) FUTURE UPDATES
+- Change code locally, upload/commit changes to GitHub.
+- Render automatically redeploys after each commit (autoDeploy is enabled).
+- Users open the Render URL; no .bat file is needed on their computers.
+
+NOTES
+- Free hosting may sleep when idle and the first request can take time to wake up.
+- Browser-based Playwright runs use memory/CPU; if the free instance runs out of memory, use a larger Render instance.
+- Test only websites you own or have permission to assess. This academic prototype accepts user-supplied URLs, so do not expose it as an unrestricted public scanning service without adding access controls and URL/network protections.
+- GitHub Pages is not suitable for this app because it cannot run the Python Flask + Playwright backend.
